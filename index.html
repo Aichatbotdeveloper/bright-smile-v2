@@ -30,274 +30,66 @@
     }
 
     html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      color: var(--text-dark);
-      background: var(--white);
-      overflow-x: hidden;
-    }
-
-    /* ── NAVBAR ─────────────────────────────── */
+    /* ── NAVBAR ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 5vw;
-      height: 72px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      transition: box-shadow 0.3s;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border); transition: box-shadow 0.3s;
     }
     nav.scrolled { box-shadow: var(--shadow); }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .nav-logo {
-      width: 40px; height: 40px;
-      background: var(--teal);
-      border-radius: 10px;
+      width: 40px; height: 40px; background: var(--teal); border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif;
-      color: var(--white);
-      font-size: 18px; font-weight: 700;
+      font-family: 'Playfair Display', serif; color: var(--white); font-size: 18px; font-weight: 700;
     }
-    .nav-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 17px; font-weight: 700;
-      color: var(--text-dark);
-      line-height: 1.2;
-    }
+    .nav-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
     .nav-name span { display: block; font-size: 11px; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-mid);
-      transition: color 0.2s;
-    }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-mid); transition: color 0.2s; }
     .nav-links a:hover { color: var(--teal); }
-
-    .nav-cta {
-      background: var(--teal);
-      color: var(--white) !important;
-      padding: 9px 22px;
-      border-radius: 50px;
-      font-weight: 600 !important;
-      transition: background 0.2s, transform 0.2s !important;
-    }
+    .nav-cta { background: var(--teal); color: var(--white) !important; padding: 9px 22px; border-radius: 50px; font-weight: 600 !important; transition: background 0.2s, transform 0.2s !important; }
     .nav-cta:hover { background: var(--teal-dark) !important; transform: translateY(-1px); }
-
     .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
     .nav-hamburger span { width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
 
-    /* ── TICKER ──────────────────────────────── */
-    .ticker {
-      margin-top: 72px;
-      background: var(--teal);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 500;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 9px 0;
-    }
-    .ticker-inner {
-      display: inline-flex;
-      gap: 60px;
-      animation: ticker 28s linear infinite;
-    }
-    @keyframes ticker {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
+    /* ── TICKER ── */
+    .ticker { margin-top: 72px; background: var(--teal); color: var(--white); font-size: 13px; font-weight: 500; overflow: hidden; white-space: nowrap; padding: 9px 0; }
+    .ticker-inner { display: inline-flex; gap: 60px; animation: ticker 28s linear infinite; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .ticker-inner span { opacity: 0.85; }
     .ticker-inner strong { opacity: 1; }
 
-    /* ── HERO ────────────────────────────────── */
-    .hero {
-      position: relative;
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 40%, #E0F7F4 100%);
-    }
-    .hero-bg-circle {
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .hero-bg-circle.c1 {
-      width: 520px; height: 520px;
-      right: -80px; top: -100px;
-      background: radial-gradient(circle, rgba(13,148,136,0.14) 0%, transparent 70%);
-    }
-    .hero-bg-circle.c2 {
-      width: 320px; height: 320px;
-      right: 260px; bottom: 60px;
-      background: radial-gradient(circle, rgba(94,234,212,0.18) 0%, transparent 70%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 60px;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 80px 5vw 60px;
-      width: 100%;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(13,148,136,0.10);
-      border: 1px solid rgba(13,148,136,0.25);
-      border-radius: 50px;
-      padding: 6px 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--teal-dark);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.1s forwards;
-    }
+    /* ── HERO ── */
+    .hero { position: relative; min-height: 90vh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(135deg, #F0FDFA 0%, #CCFBF1 40%, #E0F7F4 100%); }
+    .hero-bg-circle { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-bg-circle.c1 { width: 520px; height: 520px; right: -80px; top: -100px; background: radial-gradient(circle, rgba(13,148,136,0.14) 0%, transparent 70%); }
+    .hero-bg-circle.c2 { width: 320px; height: 320px; right: 260px; bottom: 60px; background: radial-gradient(circle, rgba(94,234,212,0.18) 0%, transparent 70%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; max-width: 1200px; margin: 0 auto; padding: 80px 5vw 60px; width: 100%; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(13,148,136,0.10); border: 1px solid rgba(13,148,136,0.25); border-radius: 50px; padding: 6px 16px; font-size: 12.5px; font-weight: 600; color: var(--teal-dark); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 22px; opacity: 0; animation: fadeUp 0.7s 0.1s forwards; }
     .hero-badge::before { content: '✦'; font-size: 10px; }
-
-    .hero-h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(38px, 4.8vw, 62px);
-      font-weight: 700;
-      line-height: 1.13;
-      color: var(--text-dark);
-      margin-bottom: 22px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.25s forwards;
-    }
+    .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 4.8vw, 62px); font-weight: 700; line-height: 1.13; color: var(--text-dark); margin-bottom: 22px; opacity: 0; animation: fadeUp 0.7s 0.25s forwards; }
     .hero-h1 em { font-style: italic; color: var(--teal); }
-
-    .hero-p {
-      font-size: 17px;
-      color: var(--text-mid);
-      line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: 38px;
-      font-weight: 300;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.4s forwards;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.55s forwards;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--teal);
-      color: var(--white);
-      padding: 14px 28px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 18px rgba(13,148,136,0.35);
-    }
+    .hero-p { font-size: 17px; color: var(--text-mid); line-height: 1.7; max-width: 480px; margin-bottom: 38px; font-weight: 300; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.55s forwards; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--teal); color: var(--white); padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 18px rgba(13,148,136,0.35); }
     .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(13,148,136,0.45); }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--teal);
-      padding: 13px 28px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 2px solid var(--teal);
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
-    }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--teal); padding: 13px 28px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; border: 2px solid var(--teal); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; }
     .btn-outline:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
-
-    .hero-stats {
-      display: flex;
-      gap: 32px;
-      margin-top: 48px;
-      opacity: 0;
-      animation: fadeUp 0.7s 0.7s forwards;
-    }
+    .hero-stats { display: flex; gap: 32px; margin-top: 48px; opacity: 0; animation: fadeUp 0.7s 0.7s forwards; }
     .stat { text-align: left; }
-    .stat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--teal);
-    }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--teal); }
     .stat-label { font-size: 12.5px; color: var(--text-light); font-weight: 500; margin-top: 2px; }
-
-    /* Hero image side */
-    .hero-visual {
-      position: relative;
-      opacity: 0;
-      animation: fadeIn 1s 0.5s forwards;
-    }
-    .hero-img-wrap {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-    }
-    .hero-img-wrap img {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-card {
-      position: absolute;
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .hero-card.card-a {
-      bottom: 28px; left: -28px;
-      animation: floatA 4s ease-in-out infinite;
-    }
-    .hero-card.card-b {
-      top: 28px; right: -24px;
-      animation: floatB 5s ease-in-out infinite;
-    }
+    .hero-visual { position: relative; opacity: 0; animation: fadeIn 1s 0.5s forwards; }
+    .hero-img-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+    .hero-img-wrap img { width: 100%; height: 480px; object-fit: cover; display: block; }
+    .hero-card { position: absolute; background: var(--white); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; }
+    .hero-card.card-a { bottom: 28px; left: -28px; animation: floatA 4s ease-in-out infinite; }
+    .hero-card.card-b { top: 28px; right: -24px; animation: floatB 5s ease-in-out infinite; }
     .hcard-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
     .hcard-icon.teal { background: var(--teal-light); }
     .hcard-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--text-dark); }
@@ -306,604 +98,236 @@
     .hcard-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
     .hcard-dots span:nth-child(2) { opacity: 0.5; }
     .hcard-dots span:nth-child(3) { opacity: 0.25; }
-
     @keyframes floatA { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); } }
     @keyframes floatB { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(8px); } }
     @keyframes fadeUp { from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
     @keyframes fadeIn { from{ opacity:0; } to{ opacity:1; } }
 
-    /* ── TRUST BAR ───────────────────────────── */
-    .trust-bar {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 22px 5vw;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-mid);
-    }
-    .trust-item span { font-size: 18px; }
+    /* ── TRUST BAR ── */
+    .trust-bar { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 5vw; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 500; color: var(--text-mid); }
+    .trust-item svg { width: 18px; height: 18px; color: var(--teal); flex-shrink: 0; }
     .trust-divider { width: 1px; height: 28px; background: var(--border); }
 
-    /* ── SECTION SHARED ──────────────────────── */
+    /* ── SECTIONS ── */
     section { padding: 96px 5vw; }
-    .section-label {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 14px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 3.5vw, 44px);
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--text-dark);
-      margin-bottom: 16px;
-    }
+    .section-label { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 14px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.2; color: var(--text-dark); margin-bottom: 16px; }
     .section-title em { font-style: italic; color: var(--teal); }
-    .section-sub {
-      font-size: 16.5px;
-      color: var(--text-light);
-      font-weight: 300;
-      max-width: 540px;
-      line-height: 1.7;
-    }
+    .section-sub { font-size: 16.5px; color: var(--text-light); font-weight: 300; max-width: 540px; line-height: 1.7; }
     .section-header { margin-bottom: 56px; }
     .section-header.center { text-align: center; }
     .section-header.center .section-sub { margin: 0 auto; }
 
-    /* ── SERVICES ────────────────────────────── */
+    /* ── SERVICES ── */
     #services { background: var(--cream); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .service-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      border: 1px solid var(--border);
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--teal), var(--teal-mid));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s;
-    }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-card { background: var(--white); border-radius: var(--radius-lg); padding: 36px 28px; border: 1px solid var(--border); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--teal-mid)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
     .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--teal-mid); }
     .service-card:hover::before { transform: scaleX(1); }
-
-    .service-card.featured {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      border-color: transparent;
-      color: var(--white);
-    }
-    .service-card.featured .service-title,
-    .service-card.featured .service-desc,
-    .service-card.featured .service-list li { color: var(--white); }
+    .service-card.featured { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); border-color: transparent; color: var(--white); }
+    .service-card.featured .service-title, .service-card.featured .service-desc, .service-card.featured .service-list li { color: var(--white); }
     .service-card.featured .service-list li::before { background: rgba(255,255,255,0.6); }
     .service-card.featured .service-tag { background: rgba(255,255,255,0.15); color: var(--white); }
-
-    .service-icon {
-      width: 54px; height: 54px;
-      border-radius: 14px;
-      background: var(--teal-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px;
-      margin-bottom: 22px;
-    }
+    .service-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+    .service-icon svg { width: 26px; height: 26px; color: var(--teal); }
     .service-card.featured .service-icon { background: rgba(255,255,255,0.18); }
-
-    .service-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: var(--teal-light);
-      color: var(--teal-dark);
-      padding: 4px 12px;
-      border-radius: 50px;
-      margin-bottom: 14px;
-    }
-    .service-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 10px;
-      line-height: 1.3;
-    }
-    .service-desc {
-      font-size: 14.5px;
-      color: var(--text-light);
-      line-height: 1.7;
-      margin-bottom: 18px;
-      font-weight: 300;
-    }
-    .service-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .service-list li {
-      font-size: 13.5px;
-      color: var(--text-mid);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .service-list li::before {
-      content: '';
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
-    .service-price {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--teal-dark);
-      font-weight: 600;
-    }
+    .service-card.featured .service-icon svg { color: var(--white); }
+    .service-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--teal-light); color: var(--teal-dark); padding: 4px 12px; border-radius: 50px; margin-bottom: 14px; }
+    .service-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; line-height: 1.3; }
+    .service-desc { font-size: 14.5px; color: var(--text-light); line-height: 1.7; margin-bottom: 18px; font-weight: 300; }
+    .service-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .service-list li { font-size: 13.5px; color: var(--text-mid); display: flex; align-items: center; gap: 8px; }
+    .service-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+    .service-price { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--teal-dark); font-weight: 600; }
     .service-card.featured .service-price { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.85); }
 
-    /* ── EMMA SECTION ────────────────────────── */
-    #chatbot {
-      background: var(--white);
-    }
-    .emma-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 72px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .emma-features {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      margin-top: 36px;
-    }
-    .emma-feat {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .emma-feat-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--teal-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
+    /* ── EMMA SECTION ── */
+    #chatbot { background: var(--white); }
+    .emma-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; max-width: 1200px; margin: 0 auto; }
+    .emma-features { display: flex; flex-direction: column; gap: 22px; margin-top: 36px; }
+    .emma-feat { display: flex; gap: 16px; align-items: flex-start; }
+    .emma-feat-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .emma-feat-icon svg { width: 20px; height: 20px; color: var(--teal); }
     .emma-feat-text strong { font-size: 15px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 4px; }
     .emma-feat-text span { font-size: 13.5px; color: var(--text-light); line-height: 1.6; }
-
-    /* Chat preview widget */
-    .chat-preview {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      max-width: 400px;
-      margin: 0 auto;
-    }
-    .chat-header {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .chat-avatar {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px;
-      border: 2px solid rgba(255,255,255,0.4);
-    }
+    .chat-preview { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border); overflow: hidden; max-width: 400px; margin: 0 auto; }
+    .chat-header { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); padding: 18px 20px; display: flex; align-items: center; gap: 12px; }
+    .chat-avatar { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.4); }
+    .chat-avatar svg { width: 22px; height: 22px; color: white; }
     .chat-header-text strong { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
     .chat-header-text span { font-size: 12px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 5px; }
     .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; display: inline-block; }
-
-    .chat-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      background: #F9FEFD;
-      min-height: 230px;
-    }
-    .msg {
-      max-width: 85%;
-      padding: 11px 15px;
-      border-radius: 16px;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-    .msg.emma {
-      background: var(--white);
-      color: var(--text-dark);
-      border-bottom-left-radius: 4px;
-      border: 1px solid var(--border);
-      align-self: flex-start;
-    }
-    .msg.user {
-      background: var(--teal);
-      color: var(--white);
-      border-bottom-right-radius: 4px;
-      align-self: flex-end;
-    }
-    .chat-input-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--white);
-    }
-    .chat-input-bar input {
-      flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 50px;
-      padding: 9px 16px;
-      font-size: 13.5px;
-      font-family: inherit;
-      color: var(--text-dark);
-      outline: none;
-      background: var(--off-white);
-    }
-    .chat-send {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: var(--teal);
-      border: none;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--white);
-      font-size: 16px;
-      transition: background 0.2s;
-    }
+    .chat-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; background: #F9FEFD; min-height: 230px; }
+    .msg { max-width: 85%; padding: 11px 15px; border-radius: 16px; font-size: 13.5px; line-height: 1.55; }
+    .msg.emma { background: var(--white); color: var(--text-dark); border-bottom-left-radius: 4px; border: 1px solid var(--border); align-self: flex-start; }
+    .msg.user { background: var(--teal); color: var(--white); border-bottom-right-radius: 4px; align-self: flex-end; }
+    .chat-input-bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-top: 1px solid var(--border); background: var(--white); }
+    .chat-input-bar input { flex: 1; border: 1px solid var(--border); border-radius: 50px; padding: 9px 16px; font-size: 13.5px; font-family: inherit; color: var(--text-dark); outline: none; background: var(--off-white); }
+    .chat-send { width: 36px; height: 36px; border-radius: 50%; background: var(--teal); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--white); transition: background 0.2s; }
+    .chat-send svg { width: 16px; height: 16px; }
     .chat-send:hover { background: var(--teal-dark); }
 
-    /* ── INFO SECTION ────────────────────────── */
+    /* ── INFO ── */
     #info { background: var(--cream); }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 28px;
-    }
-    .info-card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-    .info-card-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .info-card-title .icon-box {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--teal-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 22px;
-    }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+    .info-card { background: var(--white); border-radius: var(--radius-lg); padding: 36px 28px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .info-card-title { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .info-card-title .icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; }
+    .info-card-title .icon-box svg { width: 22px; height: 22px; color: var(--teal); }
     .info-card-title strong { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--text-dark); }
-
     .hours-list { display: flex; flex-direction: column; gap: 10px; }
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
+    .hours-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .hours-row:last-child { border-bottom: none; }
     .hours-row .day { color: var(--text-mid); font-weight: 500; }
     .hours-row .time { color: var(--teal-dark); font-weight: 600; }
     .hours-row .closed { color: #F87171; font-weight: 600; }
-
     .contact-list { display: flex; flex-direction: column; gap: 16px; }
-    .contact-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-    }
-    .contact-item .ci-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+    .contact-item { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+    .contact-item .ci-icon { margin-top: 1px; flex-shrink: 0; }
+    .contact-item .ci-icon svg { width: 18px; height: 18px; color: var(--teal); }
     .contact-item .ci-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); margin-bottom: 2px; }
     .contact-item .ci-val { color: var(--text-mid); font-weight: 500; line-height: 1.5; }
-
     .insurance-list { display: flex; flex-direction: column; gap: 10px; }
-    .ins-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      color: var(--text-mid);
-      font-weight: 500;
-      padding: 10px 14px;
-      background: var(--cream);
-      border-radius: 10px;
-    }
+    .ins-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-mid); font-weight: 500; padding: 10px 14px; background: var(--cream); border-radius: 10px; }
     .ins-item .check { color: var(--teal); font-size: 16px; }
     .ins-note { margin-top: 16px; font-size: 12.5px; color: var(--text-light); background: var(--teal-light); border-radius: 10px; padding: 10px 14px; }
 
-    /* ── TESTIMONIALS ────────────────────────── */
+    /* ── TESTIMONIALS ── */
     #testimonials { background: var(--white); }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .testi-card {
-      background: var(--cream);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      border: 1px solid var(--border);
-      position: relative;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card { background: var(--cream); border-radius: var(--radius-lg); padding: 36px 28px; border: 1px solid var(--border); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
     .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-    .testi-card.featured-t {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      border-color: transparent;
-    }
-    .testi-card.featured-t .stars,
-    .testi-card.featured-t .testi-quote,
-    .testi-card.featured-t .testi-name,
-    .testi-card.featured-t .testi-role { color: var(--white) !important; }
-    .testi-card.featured-t .testi-quote { opacity: 0.92; }
+    .testi-card.featured-t { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); border-color: transparent; }
+    .testi-card.featured-t .stars, .testi-card.featured-t .testi-quote, .testi-card.featured-t .testi-name, .testi-card.featured-t .testi-role { color: var(--white) !important; }
     .testi-card.featured-t .testi-divider { background: rgba(255,255,255,0.25); }
-
     .quote-mark { font-family: 'Playfair Display', serif; font-size: 56px; color: var(--teal-light); line-height: 0.7; margin-bottom: 16px; display: block; }
     .testi-card.featured-t .quote-mark { color: rgba(255,255,255,0.25); }
-
     .stars { color: #FBBF24; font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
     .testi-quote { font-size: 15px; color: var(--text-mid); line-height: 1.75; font-style: italic; margin-bottom: 22px; font-weight: 300; }
     .testi-divider { height: 1px; background: var(--border); margin-bottom: 18px; }
     .testi-author { display: flex; align-items: center; gap: 12px; }
-    .testi-avatar {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 17px;
-      flex-shrink: 0;
-    }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; flex-shrink: 0; }
     .testi-name { font-size: 14.5px; font-weight: 700; color: var(--text-dark); }
     .testi-role { font-size: 12.5px; color: var(--text-light); margin-top: 2px; }
 
-    /* ── EMERGENCY BANNER ────────────────────── */
-    .emergency-banner {
-      background: linear-gradient(90deg, #7F1D1D, #B91C1C, #7F1D1D);
-      padding: 24px 5vw;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-    .emergency-banner .em-icon { font-size: 28px; }
+    /* ── EMERGENCY ── */
+    .emergency-banner { background: linear-gradient(90deg, #7F1D1D, #B91C1C, #7F1D1D); padding: 24px 5vw; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; text-align: center; }
     .emergency-banner .em-text strong { display: block; color: #FEF2F2; font-size: 18px; font-weight: 700; }
     .emergency-banner .em-text span { color: #FCA5A5; font-size: 14px; }
-    .btn-emergency {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--white);
-      color: #B91C1C;
-      padding: 12px 24px;
-      border-radius: 50px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 15px;
-      transition: transform 0.2s;
-    }
+    .btn-emergency { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: #B91C1C; padding: 12px 24px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 15px; transition: transform 0.2s; }
     .btn-emergency:hover { transform: scale(1.04); }
 
-    /* ── CTA ─────────────────────────────────── */
-    #book {
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
-      padding: 96px 5vw;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    #book::before {
-      content: '';
-      position: absolute;
-      width: 500px; height: 500px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.05);
-      top: -200px; right: -100px;
-      pointer-events: none;
-    }
+    /* ── CTA ── */
+    #book { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); padding: 96px 5vw; text-align: center; position: relative; overflow: hidden; }
+    #book::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; background: rgba(255,255,255,0.05); top: -200px; right: -100px; pointer-events: none; }
     #book .section-title { color: var(--white); }
     #book .section-sub { color: rgba(255,255,255,0.80); margin: 0 auto 40px; max-width: 520px; }
     #book .section-label { color: rgba(255,255,255,0.65); }
     .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--white);
-      color: var(--teal-dark);
-      padding: 14px 30px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-    }
+    .btn-white { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--teal-dark); padding: 14px 30px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); border: none; cursor: pointer; }
     .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.28); }
-    .btn-outline-white {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: transparent;
-      color: var(--white);
-      padding: 13px 30px;
-      border-radius: 50px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 2px solid rgba(255,255,255,0.5);
-      transition: border-color 0.2s, background 0.2s;
-    }
+    .btn-outline-white { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--white); padding: 13px 30px; border-radius: 50px; font-size: 15px; font-weight: 600; text-decoration: none; border: 2px solid rgba(255,255,255,0.5); transition: border-color 0.2s, background 0.2s; }
     .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
 
-    /* ── FOOTER ──────────────────────────────── */
-    footer {
-      background: var(--text-dark);
-      color: rgba(255,255,255,0.6);
-      padding: 60px 5vw 30px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
+    /* ── FOOTER ── */
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.6); padding: 60px 5vw 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
     .footer-brand .nav-name { color: var(--white); }
     .footer-brand .nav-name span { color: var(--teal-mid); }
     .footer-desc { font-size: 13.5px; line-height: 1.8; margin-top: 14px; max-width: 280px; }
     .footer-socials { display: flex; gap: 10px; margin-top: 18px; }
-    .footer-social {
-      width: 36px; height: 36px;
-      border-radius: 9px;
-      background: rgba(255,255,255,0.08);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px;
-      transition: background 0.2s;
-      text-decoration: none;
-    }
+    .footer-social { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; transition: background 0.2s; text-decoration: none; }
+    .footer-social svg { width: 16px; height: 16px; color: rgba(255,255,255,0.6); }
     .footer-social:hover { background: var(--teal); }
-
     .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 18px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-links a { font-size: 13.5px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--teal-mid); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 12px; }
 
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    /* ── CHATBOT NUDGE ───────────────────────── */
-    .chat-nudge {
-      position: fixed;
-      bottom: 100px;
-      right: 24px;
-      background: var(--white);
-      border-radius: 12px 12px 4px 12px;
-      padding: 12px 18px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      color: var(--text-dark);
-      max-width: 220px;
-      z-index: 990;
-      animation: fadeUp 0.5s 2.5s both;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
+    /* ── CHAT NUDGE ── */
+    .chat-nudge { position: fixed; bottom: 100px; right: 24px; background: var(--white); border-radius: 12px 12px 4px 12px; padding: 12px 18px; box-shadow: var(--shadow-lg); border: 1px solid var(--border); font-size: 13.5px; color: var(--text-dark); max-width: 220px; z-index: 990; animation: fadeUp 0.5s 2.5s both; cursor: pointer; transition: transform 0.2s; }
     .chat-nudge:hover { transform: translateY(-2px); }
     .chat-nudge strong { display: block; color: var(--teal-dark); margin-bottom: 3px; font-size: 14px; }
-    .chat-nudge .nudge-close {
-      position: absolute;
-      top: 6px; right: 8px;
-      font-size: 16px;
-      color: var(--text-light);
-      cursor: pointer;
-      line-height: 1;
-    }
+    .chat-nudge .nudge-close { position: absolute; top: 6px; right: 8px; font-size: 16px; color: var(--text-light); cursor: pointer; line-height: 1; }
 
-    /* ── SCROLL REVEAL ───────────────────────── */
+    /* ── BUILT-IN CHATBOT ── */
+    #emma-widget {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    }
+    #emma-window {
+      width: 360px; max-height: 520px;
+      background: var(--white); border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.85) translateY(20px);
+      transform-origin: bottom right;
+      opacity: 0; pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    #emma-window.open { opacity: 1; pointer-events: all; transform: scale(1) translateY(0); }
+    .ew-header {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+      flex-shrink: 0;
+    }
+    .ew-avatar { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; }
+    .ew-avatar svg { width: 22px; height: 22px; color: white; }
+    .ew-info { flex: 1; }
+    .ew-info strong { display: block; color: white; font-size: 15px; font-weight: 600; }
+    .ew-info span { font-size: 12px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 5px; }
+    .ew-online { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+    .ew-close { background: none; border: none; color: rgba(255,255,255,0.7); cursor: pointer; font-size: 22px; line-height: 1; padding: 2px; transition: color 0.2s; }
+    .ew-close:hover { color: white; }
+    .ew-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #F9FEFD; scroll-behavior: smooth; }
+    .ew-messages::-webkit-scrollbar { width: 4px; }
+    .ew-messages::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 4px; }
+    .ew-msg { max-width: 82%; font-size: 13.5px; line-height: 1.55; padding: 10px 14px; border-radius: 16px; word-wrap: break-word; }
+    .ew-msg.bot { background: white; color: var(--text-dark); border: 1px solid var(--border); border-bottom-left-radius: 4px; align-self: flex-start; }
+    .ew-msg.user { background: var(--teal); color: white; border-bottom-right-radius: 4px; align-self: flex-end; }
+    .ew-buttons { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; align-self: flex-start; max-width: 92%; }
+    .ew-btn { background: white; border: 1.5px solid var(--teal); color: var(--teal); border-radius: 50px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.2s; font-family: inherit; }
+    .ew-btn:hover { background: var(--teal); color: white; transform: translateX(3px); }
+    .ew-typing { align-self: flex-start; }
+    .ew-typing .dots { display: flex; gap: 4px; padding: 12px 16px; background: white; border: 1px solid var(--border); border-radius: 16px; border-bottom-left-radius: 4px; }
+    .ew-typing .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-light); animation: bounce 1.2s infinite; }
+    .ew-typing .dot:nth-child(2) { animation-delay: 0.2s; }
+    .ew-typing .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100%{ transform:translateY(0); } 30%{ transform:translateY(-6px); background: var(--teal); } }
+    .ew-input-area { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: white; flex-shrink: 0; }
+    #ew-input { flex: 1; border: 1px solid var(--border); border-radius: 50px; padding: 9px 16px; font-size: 13.5px; font-family: inherit; outline: none; color: var(--text-dark); background: var(--off-white); transition: border-color 0.2s; }
+    #ew-input:focus { border-color: var(--teal); }
+    #ew-send { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, transform 0.2s; flex-shrink: 0; }
+    #ew-send svg { width: 16px; height: 16px; color: white; }
+    #ew-send:hover { background: var(--teal-dark); transform: scale(1.08); }
+    #emma-toggle { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--teal-dark)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 24px rgba(13,148,136,0.45); transition: transform 0.3s, box-shadow 0.3s; }
+    #emma-toggle svg { width: 26px; height: 26px; color: white; transition: transform 0.3s; }
+    #emma-toggle:hover { transform: scale(1.08); box-shadow: 0 10px 36px rgba(13,148,136,0.55); }
+    #emma-toggle.active svg { transform: rotate(90deg); }
+    .notif-badge { position: absolute; top: -2px; right: -2px; width: 18px; height: 18px; background: #EF4444; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: white; }
+
+    /* ── SCROLL REVEAL ── */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ── RESPONSIVE ──────────────────────────── */
-    @media (max-width: 1024px) {
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
-    }
-    @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-visual { display: none; }
-      .emma-grid { grid-template-columns: 1fr; }
-      .info-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 20px; }
-    }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); padding: 20px 5vw; border-bottom: 1px solid var(--border); gap: 16px; }
-      .nav-hamburger { display: flex; }
-      .services-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
-      section { padding: 60px 5vw; }
-      .trust-divider { display: none; }
-      .hero-stats { flex-wrap: wrap; }
-    }
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-visual { display: none; } .emma-grid { grid-template-columns: 1fr; } .info-grid { grid-template-columns: 1fr; } .testimonials-grid { grid-template-columns: 1fr; } .hero-stats { gap: 20px; } }
+    @media (max-width: 640px) { .nav-links { display: none; } .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); padding: 20px 5vw; border-bottom: 1px solid var(--border); gap: 16px; } .nav-hamburger { display: flex; } .services-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } section { padding: 60px 5vw; } .trust-divider { display: none; } .hero-stats { flex-wrap: wrap; } #emma-window { width: 320px; } }
   </style>
 </head>
 <body>
 
-  <!-- ═══ NAVBAR ═══════════════════════════════ -->
+  <!-- NAVBAR -->
   <nav id="navbar">
     <a href="#" class="nav-brand">
       <div class="nav-logo">B</div>
-      <div class="nav-name">
-        Bright Smile
-        <span>Dental Clinic</span>
-      </div>
+      <div class="nav-name">Bright Smile <span>Dental Clinic</span></div>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#services">Services</a></li>
@@ -917,65 +341,51 @@
     </div>
   </nav>
 
-  <!-- ═══ TICKER ════════════════════════════════ -->
+  <!-- TICKER -->
   <div class="ticker">
-    <div class="ticker-inner" id="tickerInner">
-      <span>🦷 New Patient Offer — First Consultation Free</span>
-      <strong>★ 4.9/5 from 200+ Patient Reviews</strong>
-      <span>✓ Accepting All Major Insurance Plans</span>
-      <strong>📍 123 Health Avenue, Victoria Island, Lagos</strong>
-      <span>🦷 Dental Emergency? Call Now: +234 800 000 0000</span>
-      <strong>⏰ Open Mon–Sat · 8AM–7PM</strong>
-      <span>🦷 New Patient Offer — First Consultation Free</span>
-      <strong>★ 4.9/5 from 200+ Patient Reviews</strong>
-      <span>✓ Accepting All Major Insurance Plans</span>
-      <strong>📍 123 Health Avenue, Victoria Island, Lagos</strong>
-      <span>🦷 Dental Emergency? Call Now: +234 800 000 0000</span>
-      <strong>⏰ Open Mon–Sat · 8AM–7PM</strong>
+    <div class="ticker-inner">
+      <span>New Patient Offer — First Consultation Free</span>
+      <strong>4.9/5 from 200+ Patient Reviews</strong>
+      <span>Accepting All Major Insurance Plans</span>
+      <strong>123 Health Avenue, Victoria Island, Lagos</strong>
+      <span>Dental Emergency? Call Now: +234 800 000 0000</span>
+      <strong>Open Mon–Sat · 8AM–7PM</strong>
+      <span>New Patient Offer — First Consultation Free</span>
+      <strong>4.9/5 from 200+ Patient Reviews</strong>
+      <span>Accepting All Major Insurance Plans</span>
+      <strong>123 Health Avenue, Victoria Island, Lagos</strong>
+      <span>Dental Emergency? Call Now: +234 800 000 0000</span>
+      <strong>Open Mon–Sat · 8AM–7PM</strong>
     </div>
   </div>
 
-  <!-- ═══ HERO ══════════════════════════════════ -->
+  <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-bg-circle c1"></div>
     <div class="hero-bg-circle c2"></div>
     <div class="hero-grid">
       <div class="hero-content">
         <div class="hero-badge">Trusted by 3,000+ Lagos Families</div>
-        <h1 class="hero-h1">
-          Gentle, Expert<br>
-          <em>Dental Care</em><br>
-          You Deserve
-        </h1>
-        <p class="hero-p">
-          At Bright Smile Dental Clinic, we combine the latest technology with a warm, anxiety-free approach to deliver exceptional dental care for every member of your family.
-        </p>
+        <h1 class="hero-h1">Gentle, Expert<br><em>Dental Care</em><br>You Deserve</h1>
+        <p class="hero-p">At Bright Smile Dental Clinic, we combine the latest technology with a warm, anxiety-free approach to deliver exceptional dental care for every member of your family.</p>
         <div class="hero-btns">
-          <a href="#book" class="btn-primary">📅 Book an Appointment</a>
-          <a href="#services" class="btn-outline">Explore Services →</a>
+          <button class="btn-primary" onclick="openEmma()">Book an Appointment</button>
+          <a href="#services" class="btn-outline">Explore Services</a>
         </div>
         <div class="hero-stats">
-          <div class="stat">
-            <div class="stat-num">3,000+</div>
-            <div class="stat-label">Happy Patients</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">15+</div>
-            <div class="stat-label">Years of Care</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">4.9★</div>
-            <div class="stat-label">Average Rating</div>
-          </div>
+          <div class="stat"><div class="stat-num">3,000+</div><div class="stat-label">Happy Patients</div></div>
+          <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years of Care</div></div>
+          <div class="stat"><div class="stat-num">4.9</div><div class="stat-label">Average Rating</div></div>
         </div>
       </div>
-
       <div class="hero-visual">
         <div class="hero-img-wrap">
           <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=900&q=85&fit=crop" alt="Bright Smile Dental Clinic" />
         </div>
         <div class="hero-card card-a">
-          <div class="hcard-icon teal">🦷</div>
+          <div class="hcard-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;color:var(--teal)"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M12 8v4l3 3"/></svg>
+          </div>
           <div class="hcard-text">
             <strong>Emma is Online</strong>
             <span>Book your appointment now</span>
@@ -983,7 +393,9 @@
           </div>
         </div>
         <div class="hero-card card-b">
-          <div class="hcard-icon teal">⭐</div>
+          <div class="hcard-icon teal">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;color:#FBBF24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
           <div class="hcard-text">
             <strong>4.9 / 5 Stars</strong>
             <span>200+ patient reviews</span>
@@ -993,22 +405,40 @@
     </div>
   </section>
 
-  <!-- ═══ TRUST BAR ══════════════════════════════ -->
+  <!-- TRUST BAR -->
   <div class="trust-bar">
-    <div class="trust-item"><span>🏥</span> Fully Accredited Clinic</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Fully Accredited Clinic
+    </div>
     <div class="trust-divider"></div>
-    <div class="trust-item"><span>👨‍⚕️</span> 6 Specialist Dentists</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      6 Specialist Dentists
+    </div>
     <div class="trust-divider"></div>
-    <div class="trust-item"><span>🔬</span> Latest Digital Technology</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Latest Digital Technology
+    </div>
     <div class="trust-divider"></div>
-    <div class="trust-item"><span>💳</span> All Insurance Accepted</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+      All Insurance Accepted
+    </div>
     <div class="trust-divider"></div>
-    <div class="trust-item"><span>😌</span> Anxiety-Free Environment</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Anxiety-Free Environment
+    </div>
     <div class="trust-divider"></div>
-    <div class="trust-item"><span>🅿️</span> Free Parking Available</div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      Free Parking Available
+    </div>
   </div>
 
-  <!-- ═══ SERVICES ═══════════════════════════════ -->
+  <!-- SERVICES -->
   <section id="services">
     <div style="max-width:1200px;margin:0 auto;">
       <div class="section-header center">
@@ -1017,180 +447,165 @@
         <p class="section-sub">From routine check-ups to complete smile transformations, our specialists provide comprehensive care for every dental need.</p>
       </div>
       <div class="services-grid">
-
-        <!-- General Dentistry -->
         <div class="service-card reveal">
-          <div class="service-icon">🦷</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 00-7 7c0 3.5 2 6.5 4 8.5V20a1 1 0 002 0v-2.5c2-2 4-5 4-8.5a7 7 0 00-7-7z"/></svg></div>
           <div class="service-tag">Foundation Care</div>
           <h3 class="service-title">General Dentistry</h3>
           <p class="service-desc">Preventive and restorative treatments to keep your teeth healthy, strong, and problem-free for life.</p>
           <ul class="service-list">
-            <li>Comprehensive dental exams & X-rays</li>
-            <li>Professional teeth cleaning (scaling)</li>
+            <li>Comprehensive dental exams and X-rays</li>
+            <li>Professional teeth cleaning</li>
             <li>Tooth-coloured fillings</li>
             <li>Root canal treatment</li>
             <li>Tooth extractions</li>
             <li>Gum disease treatment</li>
           </ul>
-          <div class="service-price">💡 From ₦8,000 per visit</div>
+          <div class="service-price">From &#8358;8,000 per visit</div>
         </div>
-
-        <!-- Cosmetic Dentistry — featured -->
         <div class="service-card featured reveal">
-          <div class="service-icon">✨</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
           <div class="service-tag">Most Popular</div>
           <h3 class="service-title">Cosmetic Dentistry</h3>
-          <p class="service-desc">Transform your smile with our advanced cosmetic treatments designed to boost your confidence and restore natural beauty.</p>
+          <p class="service-desc">Transform your smile with advanced cosmetic treatments designed to boost your confidence and restore natural beauty.</p>
           <ul class="service-list">
             <li>Professional teeth whitening</li>
-            <li>Dental veneers (porcelain & composite)</li>
+            <li>Dental veneers</li>
             <li>Smile makeovers</li>
-            <li>Tooth bonding & reshaping</li>
+            <li>Tooth bonding and reshaping</li>
             <li>Gum contouring</li>
             <li>Full smile design consultations</li>
           </ul>
-          <div class="service-price">💡 Whitening from ₦25,000 · Veneers from ₦60,000</div>
+          <div class="service-price">Whitening from &#8358;25,000 — Veneers from &#8358;60,000</div>
         </div>
-
-        <!-- Orthodontics -->
         <div class="service-card reveal">
-          <div class="service-icon">😁</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
           <div class="service-tag">Alignment</div>
           <h3 class="service-title">Orthodontics</h3>
-          <p class="service-desc">Straighten your teeth discreetly and effectively with modern orthodontic solutions for children, teens, and adults.</p>
+          <p class="service-desc">Straighten your teeth discreetly and effectively with modern orthodontic solutions for all ages.</p>
           <ul class="service-list">
             <li>Traditional metal braces</li>
-            <li>Ceramic (tooth-coloured) braces</li>
+            <li>Ceramic braces</li>
             <li>Invisible aligners</li>
-            <li>Retainers & space maintainers</li>
+            <li>Retainers and space maintainers</li>
             <li>Bite correction therapy</li>
             <li>Post-orthodontic monitoring</li>
           </ul>
-          <div class="service-price">💡 From ₦180,000 full treatment</div>
+          <div class="service-price">From &#8358;180,000 full treatment</div>
         </div>
-
-        <!-- Children's Dentistry -->
         <div class="service-card reveal">
-          <div class="service-icon">👶</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
           <div class="service-tag">Family Care</div>
           <h3 class="service-title">Children's Dentistry</h3>
-          <p class="service-desc">Gentle, fun, and reassuring dental care designed to build positive dental habits from an early age.</p>
+          <p class="service-desc">Gentle, fun dental care designed to build positive dental habits from an early age.</p>
           <ul class="service-list">
-            <li>First dental visits & baby teeth care</li>
-            <li>Fluoride treatments & sealants</li>
+            <li>First dental visits and baby teeth care</li>
+            <li>Fluoride treatments and sealants</li>
             <li>Child-friendly fillings</li>
             <li>Orthodontic screening</li>
-            <li>Dental education & hygiene coaching</li>
+            <li>Dental education and hygiene coaching</li>
             <li>Anxious child specialists</li>
           </ul>
-          <div class="service-price">💡 From ₦5,000 per visit</div>
+          <div class="service-price">From &#8358;5,000 per visit</div>
         </div>
-
-        <!-- Dental Implants -->
         <div class="service-card reveal">
-          <div class="service-icon">🔩</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
           <div class="service-tag">Restoration</div>
           <h3 class="service-title">Dental Implants</h3>
-          <p class="service-desc">Permanent, natural-looking tooth replacements that restore your smile, speech, and ability to eat comfortably.</p>
+          <p class="service-desc">Permanent, natural-looking tooth replacements that restore your smile and confidence.</p>
           <ul class="service-list">
-            <li>Single & multiple tooth implants</li>
-            <li>Full arch replacement (All-on-4)</li>
+            <li>Single and multiple tooth implants</li>
+            <li>Full arch replacement</li>
             <li>Implant-supported dentures</li>
-            <li>Bone grafting & sinus lift</li>
+            <li>Bone grafting and sinus lift</li>
             <li>Same-day implant consultations</li>
             <li>Lifetime aftercare support</li>
           </ul>
-          <div class="service-price">💡 Implants from ₦350,000 per tooth</div>
+          <div class="service-price">Implants from &#8358;350,000 per tooth</div>
         </div>
-
-        <!-- Emergency Dentistry -->
         <div class="service-card reveal">
-          <div class="service-icon">🚨</div>
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div class="service-tag">Urgent Care</div>
           <h3 class="service-title">Emergency Dentistry</h3>
-          <p class="service-desc">Fast, compassionate emergency dental care when you need it most. Same-day appointments available for urgent cases.</p>
+          <p class="service-desc">Fast, compassionate emergency dental care when you need it most. Same-day appointments available.</p>
           <ul class="service-list">
             <li>Severe toothache relief</li>
             <li>Knocked-out or broken teeth</li>
             <li>Lost fillings or crowns</li>
             <li>Dental abscess treatment</li>
-            <li>Facial swelling & infection</li>
-            <li>Trauma & sports injuries</li>
+            <li>Facial swelling and infection</li>
+            <li>Trauma and sports injuries</li>
           </ul>
-          <div class="service-price">📞 Emergency Line: +234 800 000 0000</div>
+          <div class="service-price">Emergency Line: +234 800 000 0000</div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ EMMA SECTION ════════════════════════════ -->
+  <!-- EMMA SECTION -->
   <section id="chatbot">
     <div class="emma-grid" style="max-width:1200px;margin:0 auto;">
       <div>
         <span class="section-label">AI Dental Assistant</span>
         <h2 class="section-title">Meet <em>Emma</em> —<br>Your 24/7 Dental<br>Concierge</h2>
-        <p class="section-sub" style="margin-bottom:0;">Emma is always available to help you book appointments, answer service questions, handle dental emergencies, and share clinic information — instantly, any time of day.</p>
+        <p class="section-sub" style="margin-bottom:0;">Emma is always available to help you book appointments, answer service questions, handle dental emergencies, and share clinic information — instantly, at any time of day.</p>
         <div class="emma-features">
           <div class="emma-feat reveal">
-            <div class="emma-feat-icon">📅</div>
+            <div class="emma-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
             <div class="emma-feat-text">
               <strong>Instant Appointment Booking</strong>
-              <span>Emma collects all the details needed to schedule your visit, including insurance info and dental anxiety notes, so your appointment is perfectly prepared.</span>
+              <span>Emma collects all the details needed to schedule your visit, including insurance info and anxiety notes, so your appointment is perfectly prepared.</span>
             </div>
           </div>
           <div class="emma-feat reveal">
-            <div class="emma-feat-icon">💬</div>
+            <div class="emma-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
             <div class="emma-feat-text">
-              <strong>Full Services & Pricing Info</strong>
-              <span>Ask Emma anything about our treatments, from whitening costs to implant details, and get accurate, helpful answers in seconds.</span>
+              <strong>Full Services and Pricing Info</strong>
+              <span>Ask Emma anything about treatments, from whitening costs to implant details, and get accurate helpful answers in seconds.</span>
             </div>
           </div>
           <div class="emma-feat reveal">
-            <div class="emma-feat-icon">🚨</div>
+            <div class="emma-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
             <div class="emma-feat-text">
               <strong>Dental Emergency Guidance</strong>
-              <span>Experiencing a dental emergency? Emma provides urgent guidance, first aid advice, and connects you directly to our emergency line immediately.</span>
+              <span>Experiencing a dental emergency? Emma provides urgent guidance, first aid advice, and connects you to our emergency line immediately.</span>
             </div>
           </div>
           <div class="emma-feat reveal">
-            <div class="emma-feat-icon">📍</div>
+            <div class="emma-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <div class="emma-feat-text">
-              <strong>Clinic Info & Directions</strong>
+              <strong>Clinic Info and Directions</strong>
               <span>Hours, parking, location, accepted insurance — Emma has all the details about our clinic ready to share at any moment.</span>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Chat Preview -->
       <div class="reveal">
         <div class="chat-preview">
           <div class="chat-header">
-            <div class="chat-avatar">🦷</div>
+            <div class="chat-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
             <div class="chat-header-text">
               <strong>Emma</strong>
               <span><span class="online-dot"></span> Online — Bright Smile Dental</span>
             </div>
           </div>
           <div class="chat-body">
-            <div class="msg emma">Hello! 😊 Welcome to Bright Smile Dental Clinic. I'm Emma, your personal dental assistant. How can I help you today?</div>
-            <div class="msg user">I'd like to book a teeth whitening appointment</div>
-            <div class="msg emma">I'd love to help you book that! Professional whitening takes about 60–90 minutes and starts from ₦25,000. Could I get your name and preferred date to get you scheduled? 📅</div>
+            <div class="msg emma">Welcome to Bright Smile Dental Clinic. I am Emma, your personal dental assistant. How can I help you today?</div>
+            <div class="msg user">I would like to book a teeth whitening appointment</div>
+            <div class="msg emma">I would love to help you book that. Professional whitening takes about 60 to 90 minutes and starts from &#8358;25,000. Could I get your name and preferred date to get you scheduled?</div>
             <div class="msg user">My name is Amaka. Can I come Saturday morning?</div>
-            <div class="msg emma">Perfect, Amaka! We have Saturday slots from 8AM–1PM. I'll just need your date of birth and whether you have dental insurance to complete your booking. 😊</div>
+            <div class="msg emma">Perfect, Amaka. We have Saturday slots from 8AM to 1PM. I just need your date of birth and whether you have dental insurance to complete your booking.</div>
           </div>
           <div class="chat-input-bar">
-            <input type="text" placeholder="Ask Emma anything…" onclick="this.blur()" readonly />
-            <button class="chat-send">➤</button>
+            <input type="text" placeholder="Ask Emma anything..." readonly onclick="openEmma()" />
+            <button class="chat-send" onclick="openEmma()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
           </div>
         </div>
-        <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-light);">👇 The real Emma is available in the bottom-right corner</p>
+        <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-light);">The real Emma is available in the bottom-right corner</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ INFO SECTION ════════════════════════════ -->
+  <!-- INFO -->
   <section id="info">
     <div style="max-width:1200px;margin:0 auto;">
       <div class="section-header center">
@@ -1199,11 +614,9 @@
         <p class="section-sub">Everything you need to plan your visit, from our opening hours to the insurance plans we accept.</p>
       </div>
       <div class="info-grid">
-
-        <!-- Hours -->
         <div class="info-card reveal">
           <div class="info-card-title">
-            <div class="icon-box">⏰</div>
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
             <strong>Opening Hours</strong>
           </div>
           <div class="hours-list">
@@ -1216,56 +629,33 @@
             <div class="hours-row"><span class="day">Sunday</span><span class="closed">Closed</span></div>
           </div>
         </div>
-
-        <!-- Contact -->
         <div class="info-card reveal">
           <div class="info-card-title">
-            <div class="icon-box">📞</div>
-            <strong>Contact & Location</strong>
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14h0v2.92z"/></svg></div>
+            <strong>Contact and Location</strong>
           </div>
           <div class="contact-list">
             <div class="contact-item">
-              <span class="ci-icon">📍</span>
-              <div>
-                <div class="ci-label">Address</div>
-                <div class="ci-val">123 Health Avenue, Victoria Island,<br>Lagos, Nigeria</div>
-              </div>
+              <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div><div class="ci-label">Address</div><div class="ci-val">123 Health Avenue, Victoria Island, Lagos, Nigeria</div></div>
             </div>
             <div class="contact-item">
-              <span class="ci-icon">📞</span>
-              <div>
-                <div class="ci-label">Phone</div>
-                <div class="ci-val">+234 800 000 0000</div>
-              </div>
+              <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.08.96.34 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.36 1.85.62 2.81.7A2 2 0 0122 14v2.92z"/></svg></span>
+              <div><div class="ci-label">Phone</div><div class="ci-val">+234 800 000 0000</div></div>
             </div>
             <div class="contact-item">
-              <span class="ci-icon">📧</span>
-              <div>
-                <div class="ci-label">Email</div>
-                <div class="ci-val">hello@brightsmile.ng</div>
-              </div>
+              <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <div><div class="ci-label">Email</div><div class="ci-val">hello@brightsmile.ng</div></div>
             </div>
             <div class="contact-item">
-              <span class="ci-icon">🅿️</span>
-              <div>
-                <div class="ci-label">Parking</div>
-                <div class="ci-val">Free on-site parking available for all patients. Entrance on Health Avenue.</div>
-              </div>
-            </div>
-            <div class="contact-item">
-              <span class="ci-icon">♿</span>
-              <div>
-                <div class="ci-label">Accessibility</div>
-                <div class="ci-val">Fully wheelchair accessible. Ground-floor clinic with ramp access.</div>
-              </div>
+              <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+              <div><div class="ci-label">Parking</div><div class="ci-val">Free on-site parking available for all patients. Entrance on Health Avenue.</div></div>
             </div>
           </div>
         </div>
-
-        <!-- Insurance -->
         <div class="info-card reveal">
           <div class="info-card-title">
-            <div class="icon-box">🛡️</div>
+            <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <strong>Insurance Accepted</strong>
           </div>
           <div class="insurance-list">
@@ -1277,91 +667,76 @@
             <div class="ins-item"><span class="check">✓</span> Avon HMO</div>
             <div class="ins-item"><span class="check">✓</span> Clearline HMO</div>
           </div>
-          <div class="ins-note">💡 Don't see your provider? Ask Emma — we accept most major HMOs and process claims directly on your behalf.</div>
+          <div class="ins-note">Don't see your provider? Ask Emma — we accept most major HMOs and process claims directly on your behalf.</div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ TESTIMONIALS ════════════════════════════ -->
+  <!-- TESTIMONIALS -->
   <section id="testimonials">
     <div style="max-width:1200px;margin:0 auto;">
       <div class="section-header center">
         <span class="section-label">Patient Stories</span>
         <h2 class="section-title">What Our Patients <em>Say</em></h2>
-        <p class="section-sub">Don't just take our word for it. Here's what real patients say about their experience at Bright Smile.</p>
+        <p class="section-sub">Here is what real patients say about their experience at Bright Smile.</p>
       </div>
       <div class="testimonials-grid">
-
         <div class="testi-card reveal">
           <span class="quote-mark">"</span>
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">I used to be terrified of dentists. The team at Bright Smile completely changed that. Emma booked my appointment at midnight when I was panicking about a toothache, and the next morning the dentist was incredibly gentle and professional. I wouldn't go anywhere else now.</p>
+          <p class="testi-quote">I used to be terrified of dentists. The team at Bright Smile completely changed that. Emma booked my appointment at midnight when I was panicking about a toothache, and the next morning the dentist was incredibly gentle and professional. I would not go anywhere else now.</p>
           <div class="testi-divider"></div>
           <div class="testi-author">
             <div class="testi-avatar" style="background:#CCFBF1;color:#0F766E;">A</div>
-            <div>
-              <div class="testi-name">Adaeze Okonkwo</div>
-              <div class="testi-role">Patient · Victoria Island, Lagos</div>
-            </div>
+            <div><div class="testi-name">Adaeze Okonkwo</div><div class="testi-role">Patient — Victoria Island, Lagos</div></div>
           </div>
         </div>
-
         <div class="testi-card featured-t reveal">
           <span class="quote-mark">"</span>
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">My veneers look absolutely natural and I can't stop smiling. The cosmetic team was so thorough — they walked me through every step with a full smile design preview before anything was done. The result exceeded everything I hoped for. Truly world-class work.</p>
+          <p class="testi-quote">My veneers look absolutely natural and I cannot stop smiling. The cosmetic team was so thorough — they walked me through every step with a full smile design preview before anything was done. The result exceeded everything I hoped for. Truly world-class work.</p>
           <div class="testi-divider"></div>
           <div class="testi-author">
             <div class="testi-avatar" style="background:rgba(255,255,255,0.2);color:#fff;">C</div>
-            <div>
-              <div class="testi-name">Chidi Nwosu</div>
-              <div class="testi-role">Patient · Lekki, Lagos</div>
-            </div>
+            <div><div class="testi-name">Chidi Nwosu</div><div class="testi-role">Patient — Lekki, Lagos</div></div>
           </div>
         </div>
-
         <div class="testi-card reveal">
           <span class="quote-mark">"</span>
           <div class="stars">★★★★★</div>
-          <p class="testi-quote">I bring my whole family here — my husband, my three children, and my mother-in-law. The children's dentist is wonderful with the little ones and makes every visit fun. The fact that we can book, check service prices, and ask questions through Emma at any time is a huge convenience for our busy household.</p>
+          <p class="testi-quote">I bring my whole family here. The children's dentist is wonderful with the little ones and makes every visit fun. The fact that we can book appointments and ask questions through Emma at any time is a huge convenience for our busy household.</p>
           <div class="testi-divider"></div>
           <div class="testi-author">
             <div class="testi-avatar" style="background:#CCFBF1;color:#0F766E;">F</div>
-            <div>
-              <div class="testi-name">Funmi Adeyemi</div>
-              <div class="testi-role">Patient · Ikeja, Lagos</div>
-            </div>
+            <div><div class="testi-name">Funmi Adeyemi</div><div class="testi-role">Patient — Ikeja, Lagos</div></div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ EMERGENCY BANNER ═══════════════════════ -->
+  <!-- EMERGENCY BANNER -->
   <div class="emergency-banner">
-    <div class="em-icon">🚨</div>
     <div class="em-text">
-      <strong>Dental Emergency? We're Here for You.</strong>
-      <span>Same-day emergency appointments available. Don't wait — call us immediately or ask Emma for first aid guidance.</span>
+      <strong>Dental Emergency? We are Here for You.</strong>
+      <span>Same-day emergency appointments available. Call us immediately or ask Emma for first aid guidance.</span>
     </div>
-    <a href="tel:+2348000000000" class="btn-emergency">📞 Call Emergency Line</a>
+    <a href="tel:+2348000000000" class="btn-emergency">Call Emergency Line</a>
   </div>
 
-  <!-- ═══ CTA ════════════════════════════════════ -->
+  <!-- CTA -->
   <section id="book">
-    <span class="section-label" style="color:rgba(255,255,255,.65)">Ready to Begin?</span>
-    <h2 class="section-title" style="color:#fff;margin-top:6px;">Book Your Appointment <em style="color:var(--teal-mid)">Today</em></h2>
-    <p class="section-sub">Whether you're due for a routine clean, dreaming of a new smile, or facing an urgent issue — our team is ready to help you. Let Emma guide you to the right appointment right now.</p>
+    <span class="section-label">Ready to Begin?</span>
+    <h2 class="section-title" style="margin-top:6px;">Book Your Appointment <em style="color:var(--teal-mid)">Today</em></h2>
+    <p class="section-sub">Whether you are due for a routine clean, dreaming of a new smile, or facing an urgent issue — our team is ready to help you. Let Emma guide you to the right appointment right now.</p>
     <div class="cta-btns">
-      <a href="#" class="btn-white" onclick="openEmma()">💬 Chat with Emma Now</a>
-      <a href="tel:+2348000000000" class="btn-outline-white">📞 Call Us Directly</a>
+      <button class="btn-white" onclick="openEmma()">Chat with Emma Now</button>
+      <a href="tel:+2348000000000" class="btn-outline-white">Call Us Directly</a>
     </div>
   </section>
 
-  <!-- ═══ FOOTER ════════════════════════════════ -->
+  <!-- FOOTER -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -1369,12 +744,11 @@
           <div class="nav-logo">B</div>
           <div class="nav-name">Bright Smile <span>Dental Clinic</span></div>
         </div>
-        <p class="footer-desc">Lagos' most trusted dental clinic, delivering gentle, expert care for families across Victoria Island, Lekki, Ikeja, and beyond since 2009.</p>
+        <p class="footer-desc">Lagos' most trusted dental clinic, delivering gentle expert care for families across Victoria Island, Lekki, Ikeja, and beyond since 2009.</p>
         <div class="footer-socials">
-          <a href="#" class="footer-social">📘</a>
-          <a href="#" class="footer-social">📸</a>
-          <a href="#" class="footer-social">🐦</a>
-          <a href="#" class="footer-social">💼</a>
+          <a href="#" class="footer-social"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" class="footer-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="footer-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
         </div>
       </div>
       <div class="footer-col">
@@ -1392,10 +766,10 @@
         <h4>Clinic</h4>
         <ul class="footer-links">
           <li><a href="#info">Opening Hours</a></li>
-          <li><a href="#info">Location & Parking</a></li>
+          <li><a href="#info">Location and Parking</a></li>
           <li><a href="#info">Insurance Plans</a></li>
           <li><a href="#testimonials">Patient Reviews</a></li>
-          <li><a href="#chatbot">Meet Emma AI</a></li>
+          <li><a href="#chatbot">Meet Emma</a></li>
           <li><a href="#book">Book Appointment</a></li>
         </ul>
       </div>
@@ -1410,81 +784,418 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Bright Smile Dental Clinic. All rights reserved.</span>
-      <span>Victoria Island · Lekki · Ikeja · Abuja</span>
+      <span>2025 Bright Smile Dental Clinic. All rights reserved.</span>
+      <span>Victoria Island — Lekki — Ikeja — Abuja</span>
     </div>
   </footer>
 
-  <!-- ═══ CHAT NUDGE ════════════════════════════ -->
+  <!-- CHAT NUDGE -->
   <div class="chat-nudge" id="chatNudge" onclick="openEmma()">
     <span class="nudge-close" onclick="closeNudge(event)">×</span>
-    <strong>👋 Hi! Emma is here.</strong>
-    Book an appointment or ask us anything — available 24/7!
+    <strong>Hi, Emma is here.</strong>
+    Book an appointment or ask us anything — available 24/7.
   </div>
 
-  <!-- ═══ EMMA VOICEFLOW CHATBOT ════════════════ -->
-  <script type="text/javascript">
-    (function(d, t) {
-      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
-      v.onload = function() {
-        window.voiceflow.chat.load({
-          verify: { projectID: '6a1f8b1f03cf06da9517a9ef' },
-          url: 'https://general-runtime.voiceflow.com',
-          voice: {
-            url: "https://runtime-api.voiceflow.com"
-          }
-        });
-      }
-      v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
-    })(document, 'script');
-  </script>
+  <!-- EMMA BUILT-IN CHATBOT WIDGET -->
+  <div id="emma-widget">
+    <div id="emma-window">
+      <div class="ew-header">
+        <div class="ew-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div class="ew-info">
+          <strong>Emma</strong>
+          <span><span class="ew-online"></span> Online — Bright Smile Dental</span>
+        </div>
+        <button class="ew-close" onclick="closeEmma()">×</button>
+      </div>
+      <div class="ew-messages" id="ew-messages"></div>
+      <div class="ew-input-area">
+        <input type="text" id="ew-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()" />
+        <button id="ew-send" onclick="sendMsg()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+    <button id="emma-toggle" onclick="toggleEmma()" style="position:relative;">
+      <svg id="toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="notif-badge" id="notif-badge">1</span>
+    </button>
+  </div>
 
   <script>
-    // ── Navbar scroll shadow ──
+    /* ── Navbar scroll ── */
     window.addEventListener('scroll', () => {
       document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
     });
 
-    // ── Mobile menu ──
+    /* ── Mobile menu ── */
     function toggleMenu() {
       document.getElementById('navLinks').classList.toggle('open');
     }
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
 
-    // ── Scroll reveal ──
-    const revealEls = document.querySelectorAll('.reveal');
+    /* ── Scroll reveal ── */
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 80);
-          observer.unobserve(e.target);
-        }
+        if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); }
       });
     }, { threshold: 0.12 });
-    revealEls.forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // ── Chat nudge ──
-    function closeNudge(e) {
-      e.stopPropagation();
-      document.getElementById('chatNudge').style.display = 'none';
+    /* ── Chat nudge ── */
+    function closeNudge(e) { e.stopPropagation(); document.getElementById('chatNudge').style.display = 'none'; }
+    setTimeout(() => { const n = document.getElementById('chatNudge'); if(n) n.style.display = 'none'; }, 12000);
+
+    /* ════════════════════════════════════════════
+       EMMA CHATBOT ENGINE — Smart Intent Detection
+       Understands free-text, typos, varied phrasing
+    ════════════════════════════════════════════ */
+    let chatOpen = false;
+    let step = 'welcome';
+    let bookingData = {};
+    const msgs = document.getElementById('ew-messages');
+
+    /* ── Intent map: each intent has keyword arrays.
+       Score is number of matching keywords found.
+       Highest score wins. ── */
+    const INTENTS = [
+      {
+        name: 'book',
+        keywords: ['book','appoint','schedul','reserv','visit','see a dentist','come in','slot','availab','when can i','fix a time','set up','make an appoint','register','sign up','consultation','consult'],
+        score: 0
+      },
+      {
+        name: 'emergency',
+        keywords: ['emergency','urgent','pain','ache','toothache','hurts','hurt','broken tooth','knocked','swelling','swollen','abscess','bleed','bleeding','crack','cracked','fell out','fell off','lost tooth','chip','chipped','severe','unbearable','can\'t sleep','can not sleep','cannot sleep','sharp pain'],
+        score: 0
+      },
+      {
+        name: 'whitening',
+        keywords: ['whiten','whitening','brighter','stain','stains','yellow','discolor','discolour','smile brighter','lighten','bleach'],
+        score: 0
+      },
+      {
+        name: 'veneer',
+        keywords: ['veneer','veneers','porcelain','bonding','reshap','chip','cosmetic','smile makeover','makeover','perfect smile','fix my smile','smile design'],
+        score: 0
+      },
+      {
+        name: 'braces',
+        keywords: ['brace','braces','aligners','aligner','orthodont','crooked','straight','gap','spaces','misalign','overbite','underbite','retainer','invisalign','invisible'],
+        score: 0
+      },
+      {
+        name: 'implant',
+        keywords: ['implant','implants','missing tooth','missing teeth','replace tooth','replace teeth','lost tooth','lost teeth','denture','dentures','permanent tooth','artificial tooth','gap in my teeth'],
+        score: 0
+      },
+      {
+        name: 'children',
+        keywords: ['child','children','kid','kids','baby','toddler','infant','son','daughter','my child','my kid','paediatric','pediatric','family','young','age','first visit','first time'],
+        score: 0
+      },
+      {
+        name: 'general',
+        keywords: ['checkup','check up','check-up','cleaning','clean','scale','filling','fill','cavity','cavities','extraction','extract','pull tooth','root canal','gum','gums','routine','general','basic','regular','x-ray','xray'],
+        score: 0
+      },
+      {
+        name: 'price',
+        keywords: ['price','prices','cost','costs','fee','fees','charge','charges','how much','what does','afford','cheap','expensive','budget','payment','pay','naira','₦','rate','rates','package','packages','offer'],
+        score: 0
+      },
+      {
+        name: 'insurance',
+        keywords: ['insurance','insure','hmo','nhis','hygeia','leadway','axa','reliance','avon','clearline','cover','coverage','plan','policy','claim','accepts','accepted','use my insurance'],
+        score: 0
+      },
+      {
+        name: 'location',
+        keywords: ['location','locate','where','address','find you','find the clinic','how do i get','direction','victoria island','lagos','map','google map','close to','near','nearby','distance'],
+        score: 0
+      },
+      {
+        name: 'hours',
+        keywords: ['hour','hours','open','opening','close','closing','time','when','saturday','sunday','monday','weekday','weekend','today','tomorrow','what time','are you open','do you work'],
+        score: 0
+      },
+      {
+        name: 'parking',
+        keywords: ['park','parking','car','drive','garage','space','lot','vehicle'],
+        score: 0
+      },
+      {
+        name: 'contact',
+        keywords: ['phone','number','call','email','contact','reach','whatsapp','speak to someone','talk to','get in touch','reach you'],
+        score: 0
+      },
+      {
+        name: 'health_check',
+        keywords: ['health','healthy','check health','dental health','oral health','oral hygiene','hygiene','teeth health','how are my teeth','assess','assessment','exam','examination','evaluate','evaluation','problem with my teeth','issue','issues','concern','concerns','look at my teeth','inspect'],
+        score: 0
+      },
+      {
+        name: 'greeting',
+        keywords: ['hi','hello','hey','good morning','good afternoon','good evening','hiya','howdy','sup','what\'s up','whats up','morning','afternoon','evening','greetings','salute'],
+        score: 0
+      },
+      {
+        name: 'thanks',
+        keywords: ['thank','thanks','thank you','appreciate','helpful','great','perfect','awesome','wonderful','brilliant','nice','good job','well done','ok','okay','alright','got it','understood'],
+        score: 0
+      },
+      {
+        name: 'services',
+        keywords: ['service','services','offer','what do you do','what do you offer','what can you do','treatment','treatments','procedure','procedures','options','what you have','tell me about','what kind','speciality','specialties','specialty'],
+        score: 0
+      }
+    ];
+
+    function detectIntent(text) {
+      const t = text.toLowerCase();
+      let best = null;
+      let bestScore = 0;
+
+      INTENTS.forEach(intent => {
+        let score = 0;
+        intent.keywords.forEach(kw => {
+          if (t.includes(kw)) score++;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          best = intent.name;
+        }
+      });
+
+      return bestScore > 0 ? best : null;
     }
-    setTimeout(() => {
-      const nudge = document.getElementById('chatNudge');
-      if (nudge) nudge.style.display = 'none';
-    }, 12000);
 
-    // ── Open Emma ──
-    function openEmma() {
-      if (window.voiceflow && window.voiceflow.chat) {
-        window.voiceflow.chat.open();
+    function respondToIntent(intent, original) {
+      switch(intent) {
+        case 'greeting':
+          botReply("Hello! Welcome to Bright Smile Dental Clinic. I am Emma, your dental assistant. I am here to help you with appointments, service information, pricing, or anything else you need. What can I help you with today?", ["Book an Appointment", "Our Services and Pricing", "Dental Emergency", "Clinic Hours and Location"]);
+          break;
+        case 'thanks':
+          botReply("You are very welcome! It was my pleasure to help. Is there anything else I can assist you with today?", ["Book an Appointment", "Our Services and Pricing", "Back to Main Menu"]);
+          break;
+        case 'book':
+          step = 'book_start';
+          botReply("I would be happy to help you schedule an appointment. Which service are you looking to book?", ["Routine Checkup and Cleaning", "Teeth Whitening", "Cosmetic Consultation", "Orthodontic Assessment", "Implant Consultation", "Other Service"]);
+          break;
+        case 'emergency':
+          step = 'emergency_name';
+          botReply("I am so sorry to hear you are in discomfort. Please call our emergency line right now on +234 800 000 0000 — our team is available for same-day emergencies. If you would like me to alert the team, please share your name and I will pass your details on immediately.");
+          break;
+        case 'health_check':
+          botReply("A dental health checkup is one of the most important things you can do for your overall wellbeing. At Bright Smile we provide comprehensive dental exams including X-rays, gum assessment, oral cancer screening and a professional clean. A routine checkup starts from \u20a48,000. Would you like to book one?", ["Yes, Book a Checkup", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'whitening':
+          botReply("Professional teeth whitening at Bright Smile gives you visibly brighter results in a single visit. Our in-clinic whitening starts from \u20a425,000 and takes about 60 to 90 minutes. Results can last up to two years with good care. Would you like to book a whitening appointment?", ["Yes, Book Whitening", "What Other Cosmetic Services Do You Offer", "Back to Main Menu"]);
+          break;
+        case 'veneer':
+          botReply("Dental veneers are thin porcelain or composite shells placed over the front of your teeth to transform your smile completely. At Bright Smile, veneers start from \u20a460,000 per tooth and smile makeover consultations are completely free. Would you like to book a free consultation to discuss your smile goals?", ["Yes, Book Free Consultation", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'braces':
+          botReply("We offer a full range of orthodontic solutions at Bright Smile. Traditional metal braces start from \u20a4180,000 for the full treatment. Invisible aligners are available from \u20a4250,000 and are a popular choice for adults who prefer a discreet option. Retainers start from \u20a430,000. Would you like a free orthodontic assessment?", ["Yes, Book Free Assessment", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'implant':
+          botReply("Dental implants are the most permanent and natural-looking solution for missing teeth. At Bright Smile, single tooth implants start from \u20a4350,000. All initial implant consultations are completely free with no obligation. Would you like to book a free consultation with our implant specialist?", ["Yes, Book Free Consultation", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'children':
+          botReply("We love seeing little ones at Bright Smile. Our children's dentistry is gentle, fun and completely anxiety-free. First visits for children under five are free. Routine children's checkups start from \u20a45,000. We recommend a first visit as early as age one. Would you like to book an appointment for your child?", ["Yes, Book for My Child", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'general':
+          botReply("Our general dentistry covers all the essential care your teeth need. Routine checkup and cleaning from \u20a48,000. Tooth fillings from \u20a415,000. Root canal treatment from \u20a480,000. Tooth extraction from \u20a418,000. Gum disease treatment is also available. Would you like to book an appointment?", ["Yes, Book Appointment", "Tell Me More About Services", "Back to Main Menu"]);
+          break;
+        case 'services':
+          step = 'services_menu';
+          botReply("We offer a wide range of dental services at Bright Smile. Which area would you like to know more about?", ["General Dentistry", "Cosmetic Dentistry", "Orthodontics", "Children's Dentistry", "Dental Implants", "Back to Main Menu"]);
+          break;
+        case 'price':
+          botReply("Here is a quick overview of our pricing. Routine checkup and cleaning from \u20a48,000. Teeth whitening from \u20a425,000. Dental veneers from \u20a460,000 per tooth. Braces from \u20a4180,000 full treatment. Dental implants from \u20a4350,000. Children's visits from \u20a45,000. Smile makeover consultations are free. Would you like details on a specific service?", ["General Dentistry", "Cosmetic Dentistry", "Orthodontics", "Dental Implants", "Back to Main Menu"]);
+          break;
+        case 'insurance':
+          botReply("We accept most major HMOs and health insurance plans including NHIS, Hygeia HMO, Leadway Health, AXA Mansard, Reliance HMO, Avon HMO and Clearline HMO. If you do not see your provider listed, please ask us directly as we accept many more. Please bring your insurance card on your first visit.", ["Book an Appointment", "Back to Main Menu"]);
+          break;
+        case 'location':
+          botReply("We are located at 123 Health Avenue, Victoria Island, Lagos. We are easy to find and accessible by car and public transport. Free on-site parking is available for all patients, with the entrance on Health Avenue. Would you like to book an appointment?", ["Book an Appointment", "Clinic Hours and Location", "Back to Main Menu"]);
+          break;
+        case 'hours':
+          botReply("Bright Smile Dental Clinic is open Monday to Friday from 8AM to 7PM and Saturday from 8AM to 2PM. We are closed on Sundays except for dental emergencies. Our emergency line +234 800 000 0000 is available at any time. Is there anything else I can help with?", ["Book an Appointment", "Back to Main Menu"]);
+          break;
+        case 'parking':
+          botReply("Yes, we have free on-site parking available for all patients. The entrance to the car park is on Health Avenue, directly outside the clinic. There is no time limit during your visit.", ["Book an Appointment", "Back to Main Menu"]);
+          break;
+        case 'contact':
+          botReply("You can reach Bright Smile Dental Clinic on +234 800 000 0000 by phone or WhatsApp. Our email is hello@brightsmile.ng. For emergencies outside of our opening hours, please call the same number and our emergency team will respond. Is there anything else I can help with?", ["Book an Appointment", "Back to Main Menu"]);
+          break;
+        default:
+          botReply("I want to make sure I give you the most helpful answer. Could you tell me a little more about what you are looking for, or choose from the options below?", ["Book an Appointment", "Our Services and Pricing", "Dental Emergency", "Clinic Hours and Location"]);
       }
     }
 
-    // ── Close mobile menu on link click ──
-    document.querySelectorAll('#navLinks a').forEach(a => {
-      a.addEventListener('click', () => {
-        document.getElementById('navLinks').classList.remove('open');
+    function addMsg(text, type) {
+      const d = document.createElement('div');
+      d.className = 'ew-msg ' + type;
+      d.textContent = text;
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function addButtons(btns) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ew-buttons';
+      btns.forEach(label => {
+        const b = document.createElement('button');
+        b.className = 'ew-btn';
+        b.textContent = label;
+        b.onclick = () => { wrap.remove(); handleChoice(label); };
+        wrap.appendChild(b);
       });
-    });
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function showTyping(cb, delay = 800) {
+      const t = document.createElement('div');
+      t.className = 'ew-typing';
+      t.innerHTML = '<div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+      msgs.appendChild(t);
+      msgs.scrollTop = msgs.scrollHeight;
+      setTimeout(() => { t.remove(); cb(); }, delay);
+    }
+
+    function botReply(text, btns) {
+      showTyping(() => {
+        addMsg(text, 'bot');
+        if (btns && btns.length) addButtons(btns);
+      });
+    }
+
+    function handleChoice(choice) {
+      addMsg(choice, 'user');
+      const c = choice.toLowerCase().trim();
+
+      /* ── If we are in a mid-flow step, collect the answer
+         before running intent detection ── */
+      if (step === 'book_name') {
+        bookingData.name = choice;
+        step = 'book_date';
+        botReply("Thank you, " + choice + ". What is your preferred date? For example, this Saturday or a specific date.");
+        return;
+      }
+      if (step === 'book_date') {
+        bookingData.date = choice;
+        step = 'book_time';
+        botReply("And what time of day suits you best — morning, afternoon, or a specific time?");
+        return;
+      }
+      if (step === 'book_time') {
+        bookingData.time = choice;
+        step = 'book_phone';
+        botReply("Could I get your phone number so our team can send you a confirmation?");
+        return;
+      }
+      if (step === 'book_phone') {
+        bookingData.phone = choice;
+        step = 'idle';
+        botReply("Your appointment is booked, " + bookingData.name + ". Here is a summary — Service: " + bookingData.service + ". Date: " + bookingData.date + ". Time: " + bookingData.time + ". Our team will call you on " + choice + " within two hours to confirm everything. We look forward to welcoming you to Bright Smile.", ["Book Another Appointment", "Back to Main Menu"]);
+        return;
+      }
+      if (step === 'emergency_name') {
+        bookingData.emergencyName = choice;
+        step = 'emergency_phone';
+        botReply("Thank you " + choice + ". What is the best number to reach you on right now?");
+        return;
+      }
+      if (step === 'emergency_phone') {
+        step = 'idle';
+        botReply("Your details have been sent to our emergency team. Someone will call you on " + choice + " within the next 15 minutes. Please also call us directly on +234 800 000 0000 for the fastest response. Stay calm — we are here for you.", ["Back to Main Menu"]);
+        return;
+      }
+
+      /* ── Button label routing ── */
+      if (c === 'back to main menu') {
+        step = 'idle';
+        botReply("Of course. How else can I help you today?", ["Book an Appointment", "Our Services and Pricing", "Dental Emergency", "Clinic Hours and Location"]);
+        return;
+      }
+      if (c === 'book an appointment' || c === 'yes, book appointment' || c === 'yes, book a checkup' || c === 'yes, book for my child' || c === 'yes, book whitening' || c === 'yes, book free consultation' || c === 'yes, book free assessment' || c === 'book another appointment') {
+        step = 'book_start';
+        botReply("I am happy to help you schedule your visit. Which service are you booking for?", ["Routine Checkup and Cleaning", "Teeth Whitening", "Cosmetic Consultation", "Orthodontic Assessment", "Implant Consultation", "Other Service"]);
+        return;
+      }
+      if (c === 'our services and pricing' || c === 'tell me more about services' || c === 'what other cosmetic services do you offer') {
+        step = 'services_menu';
+        botReply("We offer a wide range of dental services. Which area would you like to know more about?", ["General Dentistry", "Cosmetic Dentistry", "Orthodontics", "Children's Dentistry", "Dental Implants", "Back to Main Menu"]);
+        return;
+      }
+      if (c === 'general dentistry') { respondToIntent('general'); return; }
+      if (c === 'cosmetic dentistry') { respondToIntent('veneer'); return; }
+      if (c === 'orthodontics') { respondToIntent('braces'); return; }
+      if (c === "children's dentistry") { respondToIntent('children'); return; }
+      if (c === 'dental implants') { respondToIntent('implant'); return; }
+      if (c === 'dental emergency') {
+        step = 'emergency_name';
+        botReply("I am very sorry to hear that. Please call +234 800 000 0000 immediately. To have our team call you back, please share your name.");
+        return;
+      }
+      if (c === 'clinic hours and location') { respondToIntent('hours'); return; }
+      if (c === 'yes, take my details') { step = 'emergency_name'; botReply("Please share your full name and I will alert the team immediately."); return; }
+
+      /* ── Handle booking service selection ── */
+      if (step === 'book_start') {
+        bookingData.service = choice;
+        step = 'book_name';
+        botReply("To get you scheduled, could I have your full name please?");
+        return;
+      }
+
+      /* ── Free-text: run intent detection ── */
+      const intent = detectIntent(c);
+      if (intent) {
+        respondToIntent(intent, choice);
+      } else {
+        /* Final fallback — acknowledge and offer help */
+        botReply("I appreciate you reaching out. I am not sure I fully understood that, but I am here to help with appointments, dental services, pricing, emergencies or any questions about our clinic. What would you like to know?", ["Book an Appointment", "Our Services and Pricing", "Dental Emergency", "Clinic Hours and Location"]);
+      }
+    }
+
+    function sendMsg() {
+      const input = document.getElementById('ew-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      handleChoice(text);
+    }
+
+    function initChat() {
+      msgs.innerHTML = '';
+      step = 'idle';
+      bookingData = {};
+      botReply("Welcome to Bright Smile Dental Clinic. I am Emma, your dental assistant. You can type anything — a question, a concern, or simply what you need — and I will do my best to help. How can I assist you today?", ["Book an Appointment", "Our Services and Pricing", "Dental Emergency", "Clinic Hours and Location"]);
+    }
+
+    function openEmma() {
+      if (!chatOpen) toggleEmma();
+    }
+
+    function closeEmma() {
+      chatOpen = true;
+      toggleEmma();
+    }
+
+    function toggleEmma() {
+      chatOpen = !chatOpen;
+      const win = document.getElementById('emma-window');
+      const btn = document.getElementById('emma-toggle');
+      const badge = document.getElementById('notif-badge');
+      win.classList.toggle('open', chatOpen);
+      btn.classList.toggle('active', chatOpen);
+      if (badge) badge.style.display = 'none';
+      if (chatOpen && msgs.children.length === 0) initChat();
+    }
   </script>
 </body>
 </html>
